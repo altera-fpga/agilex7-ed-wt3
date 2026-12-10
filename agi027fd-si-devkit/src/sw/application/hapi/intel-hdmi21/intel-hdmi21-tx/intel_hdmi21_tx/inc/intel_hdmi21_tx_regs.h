@@ -1,0 +1,322 @@
+/*******************************************************************************
+Copyright (C) Altera Corporation
+
+This code and the related documents are Altera copyrighted materials and your
+use of them is governed by the express license under which they were provided to
+you ("License"). This code and the related documents are provided as is, with no
+express or implied warranties other than those that are expressly stated in the
+License.
+*******************************************************************************/
+
+#ifndef __INTEL_HDMI_TX_REGS_H__
+#define __INTEL_HDMI_TX_REGS_H__
+
+// Register offsets (in 32bit words) from start of address space
+#define INTEL_HDMI_TX_STATUS            (INTEL_HDMI_TX_REG_OFFSET+0)
+#define INTEL_HDMI_TX_IRQ_STATUS        (INTEL_HDMI_TX_REG_OFFSET+1)
+#define INTEL_HDMI_TX_IRQ_MASK          (INTEL_HDMI_TX_REG_OFFSET+2)
+
+#define INTEL_HDMI_TX_VIDEO_FORMAT      (INTEL_HDMI_TX_REG_OFFSET+3)
+#define INTEL_HDMI_TX_VIDEO_ACTIVE      (INTEL_HDMI_TX_REG_OFFSET+4)
+#define INTEL_HDMI_TX_VIDEO_FRONT       (INTEL_HDMI_TX_REG_OFFSET+5)
+#define INTEL_HDMI_TX_VIDEO_SYNC        (INTEL_HDMI_TX_REG_OFFSET+6)
+#define INTEL_HDMI_TX_VIDEO_BACK        (INTEL_HDMI_TX_REG_OFFSET+7)
+
+#define INTEL_HDMI_TX_AVI_CONTROL       (INTEL_HDMI_TX_REG_OFFSET+8)
+#define INTEL_HDMI_TX_AVI_PCKT_DATA0    (INTEL_HDMI_TX_REG_OFFSET+9)
+#define INTEL_HDMI_TX_AVI_PCKT_DATA1    (INTEL_HDMI_TX_REG_OFFSET+10)
+#define INTEL_HDMI_TX_AVI_PCKT_DATA2    (INTEL_HDMI_TX_REG_OFFSET+11)
+#define INTEL_HDMI_TX_AVI_PCKT_DATA3    (INTEL_HDMI_TX_REG_OFFSET+12)
+
+#define INTEL_HDMI_TX_VSI_CONTROL       (INTEL_HDMI_TX_REG_OFFSET+13)
+#define INTEL_HDMI_TX_VSI_PCKT_HEADER   (INTEL_HDMI_TX_REG_OFFSET+14)
+#define INTEL_HDMI_TX_VSI_PCKT_DATA0    (INTEL_HDMI_TX_REG_OFFSET+15)
+#define INTEL_HDMI_TX_VSI_PCKT_DATA1    (INTEL_HDMI_TX_REG_OFFSET+16)
+
+#define INTEL_HDMI_TX_USR_PCKT_CONTROL  (INTEL_HDMI_TX_REG_OFFSET+18)
+#define INTEL_HDMI_TX_USR_PCKT_DATA0    (INTEL_HDMI_TX_REG_OFFSET+19)
+#define INTEL_HDMI_TX_USR_PCKT_DATA1    (INTEL_HDMI_TX_REG_OFFSET+20)
+#define INTEL_HDMI_TX_USR_PCKT_DATA2    (INTEL_HDMI_TX_REG_OFFSET+21)
+#define INTEL_HDMI_TX_USR_PCKT_DATA3    (INTEL_HDMI_TX_REG_OFFSET+22)
+#define INTEL_HDMI_TX_USR_PCKT_DATA4    (INTEL_HDMI_TX_REG_OFFSET+23)
+#define INTEL_HDMI_TX_USR_PCKT_DATA5    (INTEL_HDMI_TX_REG_OFFSET+24)
+#define INTEL_HDMI_TX_USR_PCKT_DATA6    (INTEL_HDMI_TX_REG_OFFSET+25)
+#define INTEL_HDMI_TX_USR_PCKT_DATA7    (INTEL_HDMI_TX_REG_OFFSET+26)
+#define INTEL_HDMI_TX_USR_PCKT_DATA8    (INTEL_HDMI_TX_REG_OFFSET+27)
+
+#define INTEL_HDMI_TX_AI_PCKT_CONTROL   (INTEL_HDMI_TX_REG_OFFSET+32)
+#define INTEL_HDMI_TX_AI_PCKT_DATA0     (INTEL_HDMI_TX_REG_OFFSET+33)
+#define INTEL_HDMI_TX_AI_PCKT_DATA1     (INTEL_HDMI_TX_REG_OFFSET+34)
+
+#define INTEL_HDMI_TX_AM_PCKT_CONTROL   (INTEL_HDMI_TX_REG_OFFSET+36)
+#define INTEL_HDMI_TX_AM_PCKT_DATA0     (INTEL_HDMI_TX_REG_OFFSET+37)
+#define INTEL_HDMI_TX_AM_PCKT_DATA1     (INTEL_HDMI_TX_REG_OFFSET+38)
+#define INTEL_HDMI_TX_AM_PCKT_DATA2     (INTEL_HDMI_TX_REG_OFFSET+39)
+#define INTEL_HDMI_TX_AM_PCKT_DATA3     (INTEL_HDMI_TX_REG_OFFSET+40)
+#define INTEL_HDMI_TX_AM_PCKT_DATA4     (INTEL_HDMI_TX_REG_OFFSET+41)
+#define INTEL_HDMI_TX_AM_PCKT_DATA5     (INTEL_HDMI_TX_REG_OFFSET+42)
+#define INTEL_HDMI_TX_AM_PCKT_DATA6     (INTEL_HDMI_TX_REG_OFFSET+43)
+
+#define INTEL_HDMI_TX_FSYNC_DELAY       (INTEL_HDMI_TX_REG_OFFSET+48)
+#define INTEL_HDMI_TX_SCDC_FRL_CONTROL  (INTEL_HDMI_TX_REG_OFFSET+49)
+
+// Status register bit definitions
+#define INTEL_HDMI_TX_STATUS_TX_ENABLE_BIT        (1<<0)
+#define INTEL_HDMI_TX_STATUS_INTERLACED_BIT       (1<<1)
+#define INTEL_HDMI_TX_STATUS_SCRAMBLER_ENABLE_BIT (1<<4)
+#define INTEL_HDMI_TX_STATUS_DVI_MODE_BIT         (1<<5)
+#define INTEL_HDMI_TX_STATUS_AV_MUTE_SET_BIT      (1<<8)
+#define INTEL_HDMI_TX_STATUS_AV_MUTE_CLR_BIT      (1<<9)
+#define INTEL_HDMI_TX_STATUS_FRAME_LOCK_BIT       (1<<16)
+#define INTEL_HDMI_TX_STATUS_TMDS_RATIO_BIT       (1<<17)
+#define INTEL_HDMI_TX_STATUS_HOTPLUG_DET_BIT      (1<<18)
+
+// IRQ Status/Mask Bit Definitions
+#define INTEL_HDMI_TX_IRQ_FRAME_SYNC_BIT        (1<<0)
+#define INTEL_HDMI_TX_IRQ_AXIS_LOCKED_BIT       (1<<1)
+#define INTEL_HDMI_TX_IRQ_HOTPLUG_DET_BIT       (1<<2)
+#define INTEL_HDMI_TX_IRQ_VIDEO_OVERFLOW_BIT    (1<<3)
+#define INTEL_HDMI_TX_IRQ_I2S_BIT               (1<<17)
+
+// TODO CONTINUE FROM HERE
+
+// HDMI Link Mode Register Bit Definitions
+#define INTEL_HDMI_TX_LINK_MODE_OFST            (0)
+#define INTEL_HDMI_TX_LINK_MODE_DEFECT_MSK      (0x01)
+
+// HDMI Video Color Register Bit Definitions
+#define INTEL_HDMI_TX_COLOR_DEPTH_OFST          (0)
+#define INTEL_HDMI_TX_COLOR_DEPTH_MSK           (0x0F)
+
+#define INTEL_HDMI_TX_COLOR_ENCODING_OFST       (4)
+#define INTEL_HDMI_TX_COLOR_ENCODING_MSK        (0x07)
+
+#define INTEL_HDMI_TX_OVERSAMPLE_OFST           (16)
+#define INTEL_HDMI_TX_OVERSAMPLE_MSK            (0x03)
+
+// HDMI Video Color Register Bit Definitions
+#define INTEL_HDMI_TX_VIDEO_FORMAT_OFST         (0)
+#define INTEL_HDMI_TX_VIDEO_FORMAT_MSK          (0x01)
+
+// HDMI Video Active Register Bit Definitions
+#define INTEL_HDMI_TX_VIDEO_ACTIVE_HOR_OFST     (0)
+#define INTEL_HDMI_TX_VIDEO_ACTIVE_HOR_MSK      (0xFFFF)
+
+#define INTEL_HDMI_TX_VIDEO_ACTIVE_VER_OFST     (16)
+#define INTEL_HDMI_TX_VIDEO_ACTIVE_VER_MSK      (0xFFFF)
+
+// HDMI Video Front Porch Register Bit Definitions
+#define INTEL_HDMI_TX_VIDEO_HOR_FRONT_OFST      (0)
+#define INTEL_HDMI_TX_VIDEO_HOR_FRONT_MSK       (0x1FFF)
+
+#define INTEL_HDMI_TX_VIDEO_VER_FRONT_A_OFST    (16)
+#define INTEL_HDMI_TX_VIDEO_VER_FRONT_A_MSK     (0xFF)
+
+#define INTEL_HDMI_TX_VIDEO_VER_FRONT_B_OFST    (24)
+#define INTEL_HDMI_TX_VIDEO_VER_FRONT_B_MSK     (0xFF)
+
+// HDMI Video Sync Register Bit Definitions
+#define INTEL_HDMI_TX_VIDEO_H_SYNC_OFST         (0)
+#define INTEL_HDMI_TX_VIDEO_H_SYNC_MSK          (0x1FFF)
+
+#define INTEL_HDMI_TX_VIDEO_H_SYNC_POL_OFST     (15)
+#define INTEL_HDMI_TX_VIDEO_H_SYNC_POL_MSK      (0x01)
+
+#define INTEL_HDMI_TX_VIDEO_V_SYNC_A_OFST       (16)
+#define INTEL_HDMI_TX_VIDEO_V_SYNC_A_MSK        (0x7F)
+
+#define INTEL_HDMI_TX_VIDEO_V_SYNC_B_OFST       (24)
+#define INTEL_HDMI_TX_VIDEO_V_SYNC_B_MSK        (0x7F)
+
+#define INTEL_HDMI_TX_VIDEO_V_SYNC_POL_OFST     (31)
+#define INTEL_HDMI_TX_VIDEO_V_SYNC_POL_MSK      (0x01)
+
+// HDMI Video Back Porch Register Bit Definitions
+#define INTEL_HDMI_TX_VIDEO_HOR_BACK_OFST      (0)
+#define INTEL_HDMI_TX_VIDEO_HOR_BACK_MSK       (0x1FFF)
+
+#define INTEL_HDMI_TX_VIDEO_VER_BACK_A_OFST    (16)
+#define INTEL_HDMI_TX_VIDEO_VER_BACK_A_MSK     (0xFF)
+
+#define INTEL_HDMI_TX_VIDEO_VER_BACK_B_OFST    (24)
+#define INTEL_HDMI_TX_VIDEO_VER_BACK_B_MSK     (0xFF)
+
+// AVI Packet Control Register Bit Definitions
+#define INTEL_HDMI_TX_AVI_CONTROL_ACTIVE_N_BIT (1<<0)
+
+// AVI Packet Data (0-3) Register Bit Definitions
+#define INTEL_HDMI_TX_AVI_PKT_PB0_OFST         (0)
+#define INTEL_HDMI_TX_AVI_PKT_PB1_OFST         (8)
+#define INTEL_HDMI_TX_AVI_PKT_PB2_OFST         (16)
+#define INTEL_HDMI_TX_AVI_PKT_PB3_OFST         (24)
+
+#define INTEL_HDMI_TX_AVI_PKT_PB4_OFST         (0)
+#define INTEL_HDMI_TX_AVI_PKT_PB5_OFST         (8)
+#define INTEL_HDMI_TX_AVI_PKT_PB6_OFST         (16)
+#define INTEL_HDMI_TX_AVI_PKT_PB7_OFST         (24)
+
+#define INTEL_HDMI_TX_AVI_PKT_PB8_OFST         (0)
+#define INTEL_HDMI_TX_AVI_PKT_PB9_OFST         (8)
+#define INTEL_HDMI_TX_AVI_PKT_PB10_OFST        (16)
+#define INTEL_HDMI_TX_AVI_PKT_PB11_OFST        (24)
+
+#define INTEL_HDMI_TX_AVI_PKT_PB12_OFST        (0)
+#define INTEL_HDMI_TX_AVI_PKT_PB13_OFST        (8)
+#define INTEL_HDMI_TX_AVI_PKT_PB14_OFST        (16)
+
+// AVI Packet filter Register Bit Defitions
+// TODO: Bit definitions
+
+// AVI Packet Control Register Bit Definitions
+#define INTEL_HDMI_TX_VSI_CONTROL_ACTIVE_N_BIT (1<<0)
+
+// Vendor Specific Infoframe Header Register Field Definitions
+#define INTEL_HDMI_TX_VSI_PCKT_TYPE_OFST        (0)
+#define INTEL_HDMI_TX_VSI_PCKT_TYPE_MSK         (0xFF)
+
+#define INTEL_HDMI_TX_VSI_PCKT_VERSION_OFST     (8)
+#define INTEL_HDMI_TX_VSI_PCKT_VERSION_MSK      (0xFF)
+
+#define INTEL_HDMI_TX_VSI_PCKT_LENGTH_OFST      (16)
+#define INTEL_HDMI_TX_VSI_PCKT_LENGTH_MSK       (0x1F)
+
+// Vendor Specific Infoframe Data byte offsets
+#define INTEL_HDMI_TX_VSI_BUF_DATA_PB0_OFST     (0)
+#define INTEL_HDMI_TX_VSI_BUF_DATA_PB1_OFST     (8)
+#define INTEL_HDMI_TX_VSI_BUF_DATA_PB2_OFST     (16)
+#define INTEL_HDMI_TX_VSI_BUF_DATA_PB3_OFST     (24)
+
+#define INTEL_HDMI_TX_VSI_BUF_DATA_PB4_OFST     (0)
+#define INTEL_HDMI_TX_VSI_BUF_DATA_PB5_OFST     (8)
+#define INTEL_HDMI_TX_VSI_BUF_DATA_PB6_OFST     (16)
+
+// User Packet Control Header Register Field Definitions
+#define INTEL_HDMI_TX_USR_PCKT_INTF_BUSY_OFST   (0)
+#define INTEL_HDMI_TX_USR_PCKT_INTF_BUSY_MSK    (0x01)
+
+#define INTEL_HDMI_TX_USR_PCKT_MODE_OFST        (1)
+#define INTEL_HDMI_TX_USR_PCKT_MODE_MSK         (0x01)
+
+#define INTEL_HDMI_TX_USR_PCKT_SLOT_OFST        (16)
+#define INTEL_HDMI_TX_USR_PCKT_SLOT_MSK         (0x0F)
+
+#define INTEL_HDMI_TX_USR_PCKT_NUMBER_OFST      (24)
+#define INTEL_HDMI_TX_USR_PCKT_NUMBER_MSK       (0xFF)
+
+// User Buffer Status Register Bit Definitions
+#define INTEL_HDMI_TX_USR_BUF_VALID_OFST        (0)
+#define INTEL_HDMI_TX_USR_BUF_VALID_MSK         (0x01)
+
+#define INTEL_HDMI_TX_USR_BUF_LAST_OFST         (1)
+#define INTEL_HDMI_TX_USR_BUF_LAST_MSK          (0x01)
+
+#define INTEL_HDMI_TX_USR_BUF_EMPTY_OFST        (2)
+#define INTEL_HDMI_TX_USR_BUF_EMPTY_MSK         (0x01)
+
+#define INTEL_HDMI_TX_USR_BUF_FULL_OFST         (3)
+#define INTEL_HDMI_TX_USR_BUF_FULL_MSK          (0x01)
+
+#define INTEL_HDMI_TX_USR_BUF_FLUSH_OFST        (4)
+#define INTEL_HDMI_TX_USR_BUF_FLUSH_MSK         (0x01)
+
+// User Buffer Level Register Bit Definitions
+#define INTEL_HDMI_TX_USR_BUF_LEVEL_OFST        (0)
+#define INTEL_HDMI_TX_USR_BUF_LEVEL_MSK         (0xFFFFFFFF)
+
+// User Buffer Data Register byte offsets
+#define INTEL_HDMI_TX_USR_BUF_DATA_HB0_OFST     (0)
+#define INTEL_HDMI_TX_USR_BUF_DATA_HB1_OFST     (8)
+#define INTEL_HDMI_TX_USR_BUF_DATA_HB2_OFST     (16)
+
+#define INTEL_HDMI_TX_USR_BUF_DATA_PB0_OFST     (0)
+#define INTEL_HDMI_TX_USR_BUF_DATA_PB1_OFST     (8)
+#define INTEL_HDMI_TX_USR_BUF_DATA_PB2_OFST     (16)
+#define INTEL_HDMI_TX_USR_BUF_DATA_PB3_OFST     (24)
+
+#define INTEL_HDMI_TX_USR_BUF_DATA_PB4_OFST     (0)
+#define INTEL_HDMI_TX_USR_BUF_DATA_PB5_OFST     (8)
+#define INTEL_HDMI_TX_USR_BUF_DATA_PB6_OFST     (16)
+
+#define INTEL_HDMI_TX_USR_BUF_DATA_PB7_OFST     (0)
+#define INTEL_HDMI_TX_USR_BUF_DATA_PB8_OFST     (8)
+#define INTEL_HDMI_TX_USR_BUF_DATA_PB9_OFST     (16)
+#define INTEL_HDMI_TX_USR_BUF_DATA_PB10_OFST    (24)
+
+#define INTEL_HDMI_TX_USR_BUF_DATA_PB11_OFST    (0)
+#define INTEL_HDMI_TX_USR_BUF_DATA_PB12_OFST    (8)
+#define INTEL_HDMI_TX_USR_BUF_DATA_PB13_OFST    (16)
+
+#define INTEL_HDMI_TX_USR_BUF_DATA_PB14_OFST    (0)
+#define INTEL_HDMI_TX_USR_BUF_DATA_PB15_OFST    (8)
+#define INTEL_HDMI_TX_USR_BUF_DATA_PB16_OFST    (16)
+#define INTEL_HDMI_TX_USR_BUF_DATA_PB17_OFST    (24)
+
+#define INTEL_HDMI_TX_USR_BUF_DATA_PB18_OFST    (0)
+#define INTEL_HDMI_TX_USR_BUF_DATA_PB19_OFST    (8)
+#define INTEL_HDMI_TX_USR_BUF_DATA_PB20_OFST    (16)
+
+#define INTEL_HDMI_TX_USR_BUF_DATA_PB21_OFST    (0)
+#define INTEL_HDMI_TX_USR_BUF_DATA_PB22_OFST    (8)
+#define INTEL_HDMI_TX_USR_BUF_DATA_PB23_OFST    (16)
+#define INTEL_HDMI_TX_USR_BUF_DATA_PB24_OFST    (24)
+
+// AUX Packet filter Register Bit Defitions
+#define INTEL_HDMI_TX_USR_BUF_DATA_PB25_OFST    (0)
+#define INTEL_HDMI_TX_USR_BUF_DATA_PB26_OFST    (8)
+#define INTEL_HDMI_TX_USR_BUF_DATA_PB27_OFST    (16)
+
+// AVI Packet Control Register Bit Definitions
+#define INTEL_HDMI_TX_AI_CONTROL_ACTIVE_N_BIT  (1<<0)
+
+// Audio Infoframe (AI) Packet Data (0-1) Data Register Bit Definitions
+#define INTEL_HDMI_TX_AI_PKT_DATA_OFST          (0)
+#define INTEL_HDMI_TX_AI_PKT_DATA_MSK           (0xFFFFFFFF)
+
+// Audio Metadata Packet Control Register Bit Definitions
+#define INTEL_HDMI_TX_AM_PKT_CTRL_ACTIVE_N_BIT (1<<0)
+
+// Audio Metadata (AM) Packet Data 0 Register Bit Definitions
+#define INTEL_HDMI_TX_AM_PKT_DATA_HB_MSK        (0x0FF)
+#define INTEL_HDMI_TX_AM_PKT_DATA_PB_MSK        (0x0FF)
+
+#define INTEL_HDMI_TX_AM_PKT_DATA_HB0_OFST      (0)
+#define INTEL_HDMI_TX_AM_PKT_DATA_HB1_OFST      (8)
+#define INTEL_HDMI_TX_AM_PKT_DATA_HB2_OFST      (16)
+
+#define INTEL_HDMI_TX_AM_PKT_DATA_PB0_OFST      (0)
+#define INTEL_HDMI_TX_AM_PKT_DATA_PB1_OFST      (8)
+#define INTEL_HDMI_TX_AM_PKT_DATA_PB2_OFST      (16)
+#define INTEL_HDMI_TX_AM_PKT_DATA_PB3_OFST      (24)
+
+#define INTEL_HDMI_TX_AM_PKT_DATA_PB4_OFST      (0)
+#define INTEL_HDMI_TX_AM_PKT_DATA_PB5_OFST      (8)
+#define INTEL_HDMI_TX_AM_PKT_DATA_PB6_OFST      (16)
+
+#define INTEL_HDMI_TX_AM_PKT_DATA_PB7_OFST      (0)
+#define INTEL_HDMI_TX_AM_PKT_DATA_PB8_OFST      (8)
+#define INTEL_HDMI_TX_AM_PKT_DATA_PB9_OFST      (16)
+#define INTEL_HDMI_TX_AM_PKT_DATA_PB10_OFST     (24)
+
+#define INTEL_HDMI_TX_AM_PKT_DATA_PB11_OFST      (0)
+#define INTEL_HDMI_TX_AM_PKT_DATA_PB12_OFST      (8)
+#define INTEL_HDMI_TX_AM_PKT_DATA_PB13_OFST      (16)
+
+#define INTEL_HDMI_TX_AM_PKT_DATA_PB14_OFST      (0)
+#define INTEL_HDMI_TX_AM_PKT_DATA_PB15_OFST      (8)
+#define INTEL_HDMI_TX_AM_PKT_DATA_PB16_OFST      (16)
+#define INTEL_HDMI_TX_AM_PKT_DATA_PB17_OFST      (24)
+
+#define INTEL_HDMI_TX_AM_PKT_DATA_PB18_OFST      (0)
+#define INTEL_HDMI_TX_AM_PKT_DATA_PB19_OFST      (8)
+
+// FRL Control Register Bit Definitions
+#define INTEL_HDMI_TX_SCDC_FRL_CONTROL_START_BIT    (1<<0)
+
+#define INTEL_HDMI_TX_SCDC_FRL_CONTROL_RATE_OFST    (1)
+#define INTEL_HDMI_TX_SCDC_FRL_CONTROL_RATE_MASK    (0xF)
+
+#define INTEL_HDMI_TX_SCDC_FRL_CONTROL_PATTERN_OFST (16)
+#define INTEL_HDMI_TX_SCDC_FRL_CONTROL_PATTERN_MASK (0xFFFF)
+
+
+#endif // __INTEL_HDMI_TX_REGS_H__

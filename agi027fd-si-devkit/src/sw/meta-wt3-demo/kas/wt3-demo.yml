@@ -1,0 +1,27 @@
+# *******************************************************************************
+# Copyright (C) Altera Corporation
+#
+# This code and the related documents are Altera copyrighted materials and your
+# use of them is governed by the express license under which they were provided to
+# you ("License"). This code and the related documents are provided as is, with no
+# express or implied warranties other than those that are expressly stated in the 
+# License.
+# *******************************************************************************/
+
+header:
+  version: 17
+
+distro: poky
+
+target: wt3-demo-image
+
+local_conf_header:
+  meta-wt3-demo: |
+    IMAGE_FSTYPES:remove:agilex7_dk_si_agi027fa = "ubi multiubi"
+    # Remove debug libraries and executables from rootfs
+    INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
+    # Add/Remove distro features
+    DISTRO_FEATURES:remove = " tk x11 3g wayland pulseaudio"
+    DISTRO_FEATURES:append = " vfat"
+    RDEPENDS_${KERNEL_PACKAGE_NAME}-base = ""
+    FDT_COMPATIBLE_MACHINE = "agilex7_dk_si_agi027fa"

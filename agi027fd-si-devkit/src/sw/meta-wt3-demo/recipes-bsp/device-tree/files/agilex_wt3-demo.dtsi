@@ -1,0 +1,29 @@
+/*******************************************************************************
+Copyright (C) Altera Corporation
+
+This code and the related documents are Altera copyrighted materials and your
+use of them is governed by the express license under which they were provided
+to you ("License"). This code and the related documents are provided as is,
+with no express or implied warranties other than those that are expressly
+stated in the License.
+*******************************************************************************/
+
+/*
+* Add this fragment to the main device tree file socfpga_agilex_socdk.dts
+*/
+
+/{
+	soc {
+
+		omnitek0: omnitek0@f9000000 {
+			status = "okay";
+			compatible = "Omnitek,OT-hc-localfpga";
+			reg = <0xf9000000 0x07000000>;
+			interrupt-parent = <&intc>;
+			interrupts = <0 17 4>, <0 18 4>, <0 19 4>, <0 20 4>, <0 21 4>, <0 22 4>,
+				 <0 23 4>, <0 24 4>, <0 25 4>, <0 26 4>,
+				 <0 27 4>, <0 28 4>, <0 29 4>, <0 30 4>,
+				 <0 31 4>, <0 32 4>, <0 33 4>, <0 34 4>;
+		};
+    };
+};

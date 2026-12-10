@@ -1,0 +1,61 @@
+From a50df9850358ab253003982aadc2028ee6904815 Mon Sep 17 00:00:00 2001
+From: Vladyslav Nyaykalo <vladyslav.nyaykalo@intel.com>
+Date: Tue, 14 Nov 2023 21:33:10 +0000
+Subject: [PATCH] Enabling FPGA to HPS bridge
+
+---
+ arch/arm/dts/socfpga_agilex-u-boot.dtsi | 26 ++++++++++++++++++-------
+ 1 file changed, 19 insertions(+), 7 deletions(-)
+
+diff --git a/arch/arm/dts/socfpga_agilex-u-boot.dtsi b/arch/arm/dts/socfpga_agilex-u-boot.dtsi
+index c30e25729a..cbaa7af8cd 100644
+--- a/arch/arm/dts/socfpga_agilex-u-boot.dtsi
++++ b/arch/arm/dts/socfpga_agilex-u-boot.dtsi
+@@ -103,7 +103,9 @@
+ 			/* Disable MPFE firewall for SMMU */
+ 			<0x00000000 0x00010101 0x00010101>,
+ 			/* Disable MPFE firewall for HMC adapter */
+-			<0x00000004 0x00000001 0x00010101>;
++			<0x00000004 0x00000001 0x00010101>,
++			/* Enable non-secure access through F2S bridge */
++			<0x00000018 0x00000100 0x00000100>;			
+ 		bootph-all;
+ 	};
+ 
+@@ -122,12 +124,21 @@
+ 			<0x0000008 0x00000000 0x0000000f>,
+ 			<0x0000010 0x00000000 0xffff0000>,
+ 			<0x0000014 0x00000000 0x000000ff>,
+-			<0x0000018 0x00000000 0xffff0000>,
++			/* region0addr_limit DDR 0-2GB */
++			<0x0000018 0x7fff0000 0xffff0000>,
+ 			<0x000001c 0x00000000 0x000000ff>,
+-			<0x0000020 0x00000000 0xffff0000>,
+-			<0x0000024 0x00000000 0x000000ff>,
+-			<0x0000028 0x00000000 0xffff0000>,
+-			<0x000002c 0x00000000 0x000000ff>,
++			/*
++			 * DDR 2-8GB
++			 * using alias address for >2GB memory region
++			 * region1addr_base
++			 */
++			<0x0000020 0x80000000 0xffff0000>,
++			/* region1addr_baseext */
++			<0x0000024 0x00000002 0x0000001f>,
++			/* region1addr_limit */
++			<0x0000028 0xffff0000 0xffff0000>,
++			/* region1addr_limitext */
++			<0x000002c 0x00000003 0x0000001f>,
+ 			<0x0000030 0x00000000 0xffff0000>,
+ 			<0x0000034 0x00000000 0x000000ff>,
+ 			<0x0000038 0x00000000 0xffff0000>,
+@@ -135,7 +146,8 @@
+ 			<0x0000040 0x00000000 0xffff0000>,
+ 			<0x0000044 0x00000000 0x000000ff>,
+ 			<0x0000048 0x00000000 0xffff0000>,
+-			<0x000004c 0x00000000 0x000000ff>;
++			/* enable_set - Enable Region 0 and Region 1 */
++			<0x0000004 0x00000003 0x0000000f>;
+ 		bootph-all;
+ 	};
+ 

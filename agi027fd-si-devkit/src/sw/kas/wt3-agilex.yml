@@ -1,0 +1,46 @@
+# *******************************************************************************
+# Copyright (C) Altera Corporation
+#
+# This code and the related documents are Altera copyrighted materials and your
+# use of them is governed by the express license under which they were provided to
+# you ("License"). This code and the related documents are provided as is, with no
+# express or implied warranties other than those that are expressly stated in the 
+# License.
+# *******************************************************************************/
+
+header:
+  version: 17 
+  includes:
+    - repo: meta-altera-fpga
+      file: kas/base.yml
+    - repo: meta-altera-fpga
+      file: kas/poky.yml
+    - repo: meta-wt3-demo
+      file: kas/wt3-demo.yml
+    - repo: meta-altera-fpga-ocs
+      file: kas/altera-fpga-ocs.yml      
+
+# default machine, override with KAS_MACHINE
+machine: agilex7_dk_si_agi027fa
+
+repos:
+  meta-wt3-demo:
+    path: meta-wt3-demo
+  meta-altera-fpga:
+    path: meta-altera-fpga
+    layers:
+      meta-altera-bsp:
+      meta-altera-core:
+      meta-altera-devkit:
+  meta-altera-fpga-ocs:
+    path: meta-altera-fpga-ocs
+  meta-intel-fpga-msgdma:
+    path: meta-altera-fpga-msgdma
+
+local_conf_header:
+  wt3-demo-agilex-hps-first: |
+    SOCFPGA_FEATURES:append = " bitstream" 
+  wt3-demo-agilex-dev: |
+    EXTRA_IMAGE_FEATURES:append = " debug-tweaks"
+  wt3-demo-ocs-capability-base: |
+    OCS_CAPABILITY_BASE = "0xf9000000"

@@ -1,0 +1,50 @@
+
+::drc::add_waiver \
+	-description {Port has false path warning can be ignored.} \
+	-rule_id {TMC-20012} \
+	-query_string {Port == 'hdmi_tx_5v' && Reason == 'No output delay was set on the output port'} \
+	-stages {{}} \
+	-tag {} \
+	-timestamp {2025-10-16*15:13:32} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {Output I2C Clock, warning can be ignored} \
+	-rule_id {TMC-20012} \
+	-query_string {Port == 'hdmi_tx_ti_i2c_scl' && Reason == 'No output delay was set on the output port'} \
+	-stages {{}} \
+	-tag {} \
+	-timestamp {2025-10-16*15:13:32} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {Output I2C Clock, warning can be ignored} \
+	-rule_id {TMC-20012} \
+	-query_string {Port == 'hdmi_txclk_i2c_scl' && Reason == 'No output delay was set on the output port'} \
+	-stages {{}} \
+	-tag {} \
+	-timestamp {2025-10-16*15:13:32} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {Only I2C SCL drives the chain} \
+	-rule_id {CDC-50012} \
+	-query_string {To == 'u_wt3_pipeline|redriver_i2c_master|redriver_i2c_master|u_spksupp|scl_doublesync_a'} \
+	-stages {{}} \
+	-tag {} \
+	-timestamp {2025-10-17*08:19:06} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {Only I2C SCL drives the chain} \
+	-rule_id {CDC-50012} \
+	-query_string {To == 'u_wt3_pipeline|txclk_i2c_master|txclk_i2c_master|u_spksupp|scl_doublesync_a'} \
+	-stages {{}} \
+	-tag {} \
+	-timestamp {2025-10-17*08:19:06} \
+	-owner {user} \
+	-no_warn

@@ -1,0 +1,39 @@
+/*******************************************************************************
+Copyright (C) Altera Corporation
+
+This code and the related documents are Altera copyrighted materials and your
+use of them is governed by the express license under which they were provided
+to you ("License"). This code and the related documents are provided as is,
+with no express or implied warranties other than those that are expressly
+stated in the License.
+*******************************************************************************/
+
+/*
+* Add this fragment to the main device tree file socfpga_agilex_socdk.dts
+*/
+
+/{
+	soc {
+
+        msgdma0: msgdma@0xf9020000 {
+            status = "okay";
+            compatible = "altr,socfpga-msgdma";
+            reg = <0xf9020000 0x00000020>,
+                    <0xf9030000 0x00000020>;
+            reg-names = "csr", "desc";
+            interrupt-parent = <&intc>;
+            interrupts = <0 17 4>;
+            #dma-cells = <1>;
+        };
+
+        msgdma_userio0 {
+            status = "okay";
+            compatible = "intel,msgdma-userio-1.0";
+            mem_start = <0x00000000 0x00000000>;
+            mem_end = <0x00000000 0xFFFFFFFF>;
+            reg-names = "emif";
+            dmas = <&msgdma0 0>;
+            dma-names = "rx-tx";
+        };
+    };
+};

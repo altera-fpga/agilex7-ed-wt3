@@ -1,0 +1,11 @@
+header:
+  version: 17
+repos:
+  poky:
+    url: "https://git.yoctoproject.org/git/poky"
+    commit: 353491479086e8d3f209d5cce0019a29e143b064
+    branch: scarthgap
+    path: layers/poky
+    layers:
+      meta:
+      meta-poky:

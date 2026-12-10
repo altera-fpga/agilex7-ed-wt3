@@ -1,0 +1,11 @@
+header:
+  version: 17
+local_conf_header:
+  meta-altera-fpga-ocs: |
+    IMAGE_INSTALL:append = " \
+      kernel-modules \
+      kernel-module-uio \
+      kernel-module-uio-pdrv-genirq \
+      dtc \
+      altera-fpga-ocs \
+    "
